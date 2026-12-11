@@ -1,0 +1,19 @@
+meta {
+  name: DELETE reservation avec jeton USER (403)
+  type: http
+  seq: 11
+}
+
+delete {
+  url: {{baseUrl}}/api/reservations/2
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+docs {
+  403 : connecte, mais pas ADMIN. 401 = qui es-tu ? 403 = je sais qui tu es, et c'est non.
+}

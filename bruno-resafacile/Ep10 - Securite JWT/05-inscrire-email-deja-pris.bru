@@ -1,0 +1,26 @@
+meta {
+  name: POST email deja inscrit (409)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "raymond@resafacile.dev",
+    "motDePasse": "AutreMotDePasse"
+  }
+}
+
+docs {
+  409 : la contrainte UNIQUE sur utilisateurs.email, traduite par le handler de l'episode 8.
+}

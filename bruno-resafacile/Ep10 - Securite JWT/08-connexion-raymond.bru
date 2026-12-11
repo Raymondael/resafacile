@@ -1,0 +1,31 @@
+meta {
+  name: POST login raymond (200 + jeton)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "raymond@resafacile.dev",
+    "motDePasse": "MotDePasse123"
+  }
+}
+
+script:post-response {
+  // Range le jeton dans la variable d'environnement {{token}}
+  bru.setEnvVar("token", res.body.token);
+}
+
+docs {
+  200, { token, type: Bearer, expireDansSecondes: 3600 }. Le script range le jeton dans {{token}}. Coller le jeton sur jwt.io pour le decoder.
+}

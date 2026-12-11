@@ -1,0 +1,15 @@
+meta {
+  name: GET clients sans jeton (401)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/clients
+  body: none
+  auth: none
+}
+
+docs {
+  401 au format ErreurApi : depuis l'episode 10, il faut un jeton.
+}

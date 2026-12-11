@@ -1,0 +1,33 @@
+meta {
+  name: POST reserver avec jeton USER (201)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/reservations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "clientId": 2,
+    "salleId": 2,
+    "debut": "2027-04-01T09:00:00",
+    "fin": "2027-04-01T10:00:00",
+    "motif": "Point hebdo"
+  }
+}
+
+docs {
+  201 : un USER peut reserver. Apres la remise a zero, cette reservation a l'id 2.
+}
