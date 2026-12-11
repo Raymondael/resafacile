@@ -1,0 +1,28 @@
+meta {
+  name: POST creneau qui chevauche (409)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/reservations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "clientId": 2,
+    "salleId": 1,
+    "debut": "2027-03-15T10:00:00",
+    "fin": "2027-03-15T12:00:00"
+  }
+}
+
+docs {
+  10h-12h chevauche 9h-11h dans la meme salle : 409, la salle est deja reservee.
+}

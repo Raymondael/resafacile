@@ -1,0 +1,28 @@
+meta {
+  name: POST creneau bord a bord (201)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/reservations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "clientId": 2,
+    "salleId": 1,
+    "debut": "2027-03-15T11:00:00",
+    "fin": "2027-03-15T12:00:00"
+  }
+}
+
+docs {
+  11h-12h commence exactement quand 9h-11h finit : accepte, 201.
+}

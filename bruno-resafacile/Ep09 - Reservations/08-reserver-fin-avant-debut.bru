@@ -1,0 +1,28 @@
+meta {
+  name: POST fin avant debut (400)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/reservations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "clientId": 1,
+    "salleId": 2,
+    "debut": "2027-03-16T12:00:00",
+    "fin": "2027-03-16T10:00:00"
+  }
+}
+
+docs {
+  400, details.finApresDebut = La fin doit etre apres le debut (@AssertTrue).
+}

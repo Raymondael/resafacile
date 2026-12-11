@@ -1,0 +1,15 @@
+meta {
+  name: GET reservations du client 2
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/clients/2/reservations
+  body: none
+  auth: none
+}
+
+docs {
+  200, les reservations de Toto uniquement.
+}

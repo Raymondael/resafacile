@@ -1,0 +1,28 @@
+meta {
+  name: POST date dans le passe (400)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/reservations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "clientId": 1,
+    "salleId": 2,
+    "debut": "2020-03-16T10:00:00",
+    "fin": "2020-03-16T12:00:00"
+  }
+}
+
+docs {
+  400, details.debut = Le debut doit etre dans le futur (@Future).
+}

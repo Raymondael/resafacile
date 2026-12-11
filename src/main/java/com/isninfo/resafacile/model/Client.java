@@ -5,7 +5,11 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Épisode 5 : Client devient une entité JPA.
@@ -32,6 +36,12 @@ public class Client {
     // Épisode 7 : champ INTERNE, réservé à l'équipe. Il est dans la table,
     // mais il ne doit jamais sortir par l'API : c'est le rôle des DTO.
     private String noteInterne;
+
+    // Épisode 9 : le côté « inverse » de la relation. mappedBy = "client" signifie :
+    // « la colonne client_id est gérée par le champ client de Reservation ».
+    // Aucune colonne n'est ajoutée à la table clients.
+    @OneToMany(mappedBy = "client")
+    private List<Reservation> reservations = new ArrayList<>();
 
     // Constructeur vide : obligatoire pour JPA (et pour Jackson)
     public Client() {
@@ -82,5 +92,9 @@ public class Client {
 
     public void setNoteInterne(String noteInterne) {
         this.noteInterne = noteInterne;
+    }
+
+    public List<Reservation> getReservations() {
+        return reservations;
     }
 }

@@ -1,0 +1,28 @@
+meta {
+  name: POST meme creneau, autre salle (201)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/reservations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "clientId": 2,
+    "salleId": 2,
+    "debut": "2027-03-15T10:00:00",
+    "fin": "2027-03-15T12:00:00"
+  }
+}
+
+docs {
+  Meme horaire que la 05, mais salle Kilimandjaro : accepte, 201.
+}
