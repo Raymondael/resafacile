@@ -1,0 +1,29 @@
+meta {
+  name: POST reserver (Arnaud, Atlantique, 9h-11h)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/reservations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "clientId": 1,
+    "salleId": 1,
+    "debut": "2027-03-15T09:00:00",
+    "fin": "2027-03-15T11:00:00",
+    "motif": "Reunion d'equipe"
+  }
+}
+
+docs {
+  201. La reponse contient clientNom et salleNom : le service a relie la reservation au client et a la salle.
+}

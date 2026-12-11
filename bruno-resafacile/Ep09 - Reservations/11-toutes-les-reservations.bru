@@ -1,0 +1,15 @@
+meta {
+  name: GET toutes les reservations
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/reservations
+  body: none
+  auth: none
+}
+
+docs {
+  200, triees par debut. Chaque reservation affiche le nom du client et de la salle.
+}

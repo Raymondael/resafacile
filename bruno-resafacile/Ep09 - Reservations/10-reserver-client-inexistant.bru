@@ -1,0 +1,28 @@
+meta {
+  name: POST client inexistant (404)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/reservations
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "clientId": 999,
+    "salleId": 1,
+    "debut": "2027-03-16T10:00:00",
+    "fin": "2027-03-16T12:00:00"
+  }
+}
+
+docs {
+  404, Client introuvable : 999. Meme format que pour GET /api/clients/999.
+}

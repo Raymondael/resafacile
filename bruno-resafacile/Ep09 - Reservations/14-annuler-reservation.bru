@@ -1,0 +1,15 @@
+meta {
+  name: DELETE annuler la reservation 3
+  type: http
+  seq: 14
+}
+
+delete {
+  url: {{baseUrl}}/api/reservations/3
+  body: none
+  auth: none
+}
+
+docs {
+  204. A relancer : 404, Reservation introuvable : 3.
+}

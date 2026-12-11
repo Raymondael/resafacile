@@ -44,19 +44,29 @@ public class GlobalExceptionHandler {
                 "Le corps de la requête n'est pas un JSON valide", requete, Map.of());
     }
 
-    // 404 : le client demandé n'existe pas
-    @ExceptionHandler(ClientIntrouvableException.class)
-    public ResponseEntity<ErreurApi> clientIntrouvable(ClientIntrouvableException ex,
-                                                       HttpServletRequest requete) {
+    // 404 : la ressource demandée n'existe pas (client, salle, réservation...)
+    // Épisode 9 : on attrape la classe MÈRE, donc ClientIntrouvableException aussi.
+    @ExceptionHandler(RessourceIntrouvableException.class)
+    public ResponseEntity<ErreurApi> ressourceIntrouvable(RessourceIntrouvableException ex,
+                                                          HttpServletRequest requete) {
         return reponse(HttpStatus.NOT_FOUND, ex.getMessage(), requete, Map.of());
     }
 
-    // 409 : la base refuse la donnée (par exemple un email déjà utilisé : contrainte UNIQUE)
+    // 409 : Épisode 9, la salle est déjà prise sur ce créneau (règle métier)
+    @ExceptionHandler(CreneauIndisponibleException.class)
+    public ResponseEntity<ErreurApi> creneauIndisponible(CreneauIndisponibleException ex,
+                                                         HttpServletRequest requete) {
+        return reponse(HttpStatus.CONFLICT, ex.getMessage(), requete, Map.of());
+    }
+
+    // 409 : la base refuse la donnée. Par exemple un email déjà utilisé (contrainte UNIQUE),
+    // ou, depuis l'épisode 9, un client qu'on supprime alors qu'il a des réservations (clé étrangère).
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErreurApi> conflit(DataIntegrityViolationException ex,
                                              HttpServletRequest requete) {
         return reponse(HttpStatus.CONFLICT,
-                "Conflit avec une donnée existante (par exemple : cet email est déjà utilisé)",
+                "Conflit avec une donnée existante (par exemple : email déjà utilisé, "
+                        + "ou client qui a encore des réservations)",
                 requete, Map.of());
     }
 
