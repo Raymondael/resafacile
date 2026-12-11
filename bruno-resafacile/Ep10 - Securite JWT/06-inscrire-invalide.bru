@@ -1,0 +1,26 @@
+meta {
+  name: POST inscription invalide (400)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "pas-un-email",
+    "motDePasse": "court"
+  }
+}
+
+docs {
+  400, details.email et details.motDePasse.
+}

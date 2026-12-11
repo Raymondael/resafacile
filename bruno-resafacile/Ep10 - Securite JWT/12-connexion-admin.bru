@@ -1,0 +1,30 @@
+meta {
+  name: POST login admin (200 + jeton ADMIN)
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "admin@resafacile.dev",
+    "motDePasse": "AdminSecret123"
+  }
+}
+
+script:post-response {
+  bru.setEnvVar("token", res.body.token);
+}
+
+docs {
+  A lancer APRES db/ep10-promouvoir-admin.sql. Le jeton contient ROLE_ADMIN.
+}

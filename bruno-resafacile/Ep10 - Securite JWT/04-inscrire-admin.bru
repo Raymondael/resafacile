@@ -1,0 +1,26 @@
+meta {
+  name: POST inscrire le futur admin (201)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "admin@resafacile.dev",
+    "motDePasse": "AdminSecret123"
+  }
+}
+
+docs {
+  201, role USER pour l'instant. On le promeut ADMIN dans Workbench (db/ep10-promouvoir-admin.sql).
+}

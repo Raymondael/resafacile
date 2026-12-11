@@ -5,6 +5,9 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -68,6 +71,32 @@ public class GlobalExceptionHandler {
                 "Conflit avec une donnée existante (par exemple : email déjà utilisé, "
                         + "ou client qui a encore des réservations)",
                 requete, Map.of());
+    }
+
+    // 401 : Épisode 10, email ou mot de passe incorrect sur /auth/login.
+    // Le même message dans les deux cas : on ne dit pas à un attaquant lequel des deux est faux.
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErreurApi> identifiantsIncorrects(BadCredentialsException ex,
+                                                            HttpServletRequest requete) {
+        return reponse(HttpStatus.UNAUTHORIZED, "Email ou mot de passe incorrect", requete, Map.of());
+    }
+
+    // 401 : Épisode 10, aucun jeton valide (absent, modifié ou expiré).
+    // Transmise par SecurityConfig (authenticationEntryPoint).
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErreurApi> nonAuthentifie(AuthenticationException ex,
+                                                    HttpServletRequest requete) {
+        return reponse(HttpStatus.UNAUTHORIZED,
+                "Authentification requise : envoyez un jeton valide (Authorization: Bearer ...)",
+                requete, Map.of());
+    }
+
+    // 403 : Épisode 10, connecté, mais pas le bon rôle (par exemple un USER qui supprime).
+    // Transmise par SecurityConfig (accessDeniedHandler).
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErreurApi> accesRefuse(AccessDeniedException ex,
+                                                 HttpServletRequest requete) {
+        return reponse(HttpStatus.FORBIDDEN, "Accès refusé : droits insuffisants", requete, Map.of());
     }
 
     private ResponseEntity<ErreurApi> reponse(HttpStatus statut, String message,
